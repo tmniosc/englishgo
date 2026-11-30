@@ -43,11 +43,14 @@
     while(i < n){
       let j = i;
       while(j < n && on[j] === on[i]) j++;
-      out += on[i] ? '<span class="vb">' + esc(en.slice(i, j)) + '</span>' : esc(en.slice(i, j));
+      out += on[i] ? '<span class="vb">' + lines(en.slice(i, j)) + '</span>' : lines(en.slice(i, j));
       i = j;
     }
     return out;
   }
+
+  // Mỗi câu một dòng: dấu cách sau . ! ? (kể cả khi có ngoặc kép đóng) thành <br>.
+  function lines(t){ return esc(t).replace(/([.!?][”"]?) +/g, "$1<br>"); }
 
   // Độc thoại: gợi ý -> sổ ra đoạn mẫu + nghĩa.
   const self = $("#selftalkList");
@@ -55,7 +58,7 @@
     self.innerHTML = SP.selftalk.map(s =>
       '<li><details><summary>' + esc(s.p) + '</summary>' +
         '<div class="mono"><p class="en" lang="en">' + hl(s.en, s.keys, s.verbs) + '</p>' +
-        '<p class="tr">' + esc(s.vi) + '</p></div>' +
+        '<p class="tr">' + lines(s.vi) + '</p></div>' +
       '</details></li>'
     ).join("");
   }
