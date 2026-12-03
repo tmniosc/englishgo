@@ -311,6 +311,86 @@ window.SPEAK = {
     { vi: "Xin phép nói xen vào", models: [
       { en: "Can I just say one thing?", key: "can I just say", verbs: ["say"] },
       { en: "Sorry to interrupt, but...", key: "sorry to interrupt", verbs: ["interrupt"] }
+    ]},
+    { vi: "Chào hỏi, hỏi thăm", models: [
+      { en: "Hi! How's it going?", key: "How's it going" },
+      { en: "Hey, how are you doing?", key: "how are you doing" },
+      { en: "Good to see you!", key: "Good to see you" }
+    ]},
+    { vi: "Cảm ơn, và đáp lại lời cảm ơn", models: [
+      { en: "Thanks a lot.", key: "Thanks a lot" },
+      { en: "Thank you so much for your help.", key: "Thank you so much for" },
+      { en: "No problem.", key: "No problem" },
+      { en: "You're welcome.", key: "You're welcome" }
+    ]},
+    { vi: "Nhận mình sai, xin lỗi", models: [
+      { en: "Sorry, my mistake.", key: "my mistake" },
+      { en: "That's my fault. I'll fix it.", key: "That's my fault", verbs: ["fix it"] },
+      { en: "I'm sorry, I didn't mean to.", key: "I didn't mean to" }
+    ]},
+    { vi: "Nhờ người ta nói chậm lại", models: [
+      { en: "Could you speak more slowly, please?", key: "speak more slowly" },
+      { en: "Sorry, a bit slower, please.", key: "a bit slower" }
+    ]},
+    { vi: "Hỏi nghĩa một từ", models: [
+      { en: "What does “deadline” mean?", key: "What does", verbs: ["mean"] },
+      { en: "Sorry, what's that word?", key: "what's that word" },
+      { en: "Can you explain that word?", key: "Can you explain" }
+    ]},
+    { vi: "Kiểm tra xem mình hiểu đúng chưa", models: [
+      { en: "So you mean we start tomorrow?", key: "So you mean", verbs: ["start"] },
+      { en: "Do you mean this one?", key: "Do you mean" },
+      { en: "Let me check I understand.", key: "Let me check I understand" }
+    ]},
+    { vi: "Rủ ai đó làm gì", models: [
+      { en: "Do you want to get coffee?", key: "Do you want to", verbs: ["get coffee"] },
+      { en: "Let's have lunch together.", key: "Let's have lunch" },
+      { en: "Why don't we go for a walk?", key: "Why don't we", verbs: ["go for a walk"] }
+    ]},
+    { vi: "Hẹn giờ gặp", models: [
+      { en: "Are you free at three?", key: "Are you free" },
+      { en: "Does Friday work for you?", key: "work for you" },
+      { en: "See you at seven, then.", key: "See you at" }
+    ]},
+    { vi: "Gọi món, mua hàng", models: [
+      { en: "Can I get a coffee, please?", key: "Can I get" },
+      { en: "I'll have the chicken rice.", key: "I'll have" },
+      { en: "Just looking, thanks.", key: "Just looking" }
+    ]},
+    { vi: "Hỏi giá", models: [
+      { en: "How much is this?", key: "How much is" },
+      { en: "How much does it cost?", key: "How much does it cost" },
+      { en: "Is there a discount?", key: "Is there a discount" }
+    ]},
+    { vi: "Báo trước là mình sẽ trễ", models: [
+      { en: "I'm running a bit late.", key: "running a bit late" },
+      { en: "I'll be there in ten minutes.", key: "I'll be there in" },
+      { en: "Sorry, I'm stuck in traffic.", key: "stuck in traffic" }
+    ]},
+    { vi: "Hỏi lại cho rõ việc cần làm", models: [
+      { en: "Just to be clear, you want it by Friday?", key: "Just to be clear", verbs: ["want"] },
+      { en: "What exactly do you need?", key: "What exactly", verbs: ["need"] },
+      { en: "When do you need it?", key: "When do you need it" }
+    ]},
+    { vi: "Báo tiến độ công việc", models: [
+      { en: "I'm almost done.", key: "almost done" },
+      { en: "It's on track.", key: "on track" },
+      { en: "I need one more day.", key: "one more day", verbs: ["need"] }
+    ]},
+    { vi: "Nhờ người khác xem giúp", models: [
+      { en: "Could you take a look at this?", key: "take a look at" },
+      { en: "Can you check this for me?", key: "check this for me" },
+      { en: "Any feedback is welcome.", key: "Any feedback" }
+    ]},
+    { vi: "Chúc mừng ai đó", models: [
+      { en: "Congratulations!", key: "Congratulations" },
+      { en: "Good for you!", key: "Good for you" },
+      { en: "That's great news!", key: "great news" }
+    ]},
+    { vi: "Chia buồn, an ủi", models: [
+      { en: "I'm sorry to hear that.", key: "sorry to hear that" },
+      { en: "That must be hard.", key: "must be hard" },
+      { en: "Let me know if you need anything.", key: "Let me know if", verbs: ["need"] }
     ]}
   ]
 };
