@@ -7,7 +7,7 @@ Các site học ngoại ngữ, gộp chung một repo. Toàn bộ là file tĩnh
 | `index.html` | Trang mục lục, dẫn sang từng site |
 | `english_study/` | Học tiếng Anh: chức vụ câu, khối từ, luyện nói, phản xạ nói |
 | `xuexi_hanyu/` | Học tiếng Trung: câu HSK1–6 chia theo chức vụ, từ vựng |
-| `hsk123/` | Luyện tập HSK 1 (bản 3.0): bài tập, từ mới theo chủ đề, luyện gõ |
+| `hsk123/` | Luyện tập HSK 1 (bản 3.0): bài tập, từ mới (đủ 300 từ HSK 1), luyện gõ, mẹo nhớ 248 chữ Hán |
 
 Mỗi site để trang trong `src/` của nó; chi tiết xem README trong từng thư mục.
 

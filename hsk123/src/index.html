@@ -231,6 +231,23 @@ tr.ok input.go { border-color: var(--paper); }
 tr.bad input.go { border-color: var(--danger); }
 section[data-mode="go"] .xem-only, section[data-mode="xem"] .go-only { display: none !important; }
 
+/* ---- mẹo nhớ chữ Hán ---- */
+.meo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; margin: 10px 0 18px; }
+.meo { display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid var(--line-strong); background: var(--panel); }
+.meo.nho { border-color: var(--paper); }
+.meo .mhead { display: flex; align-items: center; gap: 12px; }
+.meo .big { font: 46px/1.1 var(--zh); color: var(--head); letter-spacing: 0; }
+.meo .hv { font: 600 11.5px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--head); }
+.meo .mk { margin-left: auto; padding: 3px 8px; white-space: nowrap; flex-shrink: 0; }
+.meo .parts { margin-top: 8px; font-size: 13.5px; color: var(--grey); }
+.meo .parts .zh, .meo .story .zh { font-size: 1.05em; }
+.meo .story { margin: 4px 0 0; font-size: 14px; line-height: 1.6; }
+.meo .blank.line { margin-top: 8px; }
+.meo .words { margin-top: auto; padding-top: 8px; font-size: 12.5px; color: var(--muted); }
+.meo .words .zh { font-size: 15px; }
+.meo-grp { margin: 22px 0 6px; }
+.meo-grp:first-of-type { margin-top: 10px; }
+
 footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
          color: var(--muted); font: 600 11.5px var(--display); letter-spacing: .14em; text-transform: uppercase; }
 
@@ -284,12 +301,13 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <div class="top-inner">
     <h1>Luyện tập HSK 1 · 3.0 <span class="zh">汉语水平考试</span></h1>
     <p class="summary">9 bài luyện tập từ vựng và ngữ pháp HSK 1: nối từ, điền chữ Hán, trắc nghiệm, điền từ, sửa lỗi, sắp xếp câu, dịch, đọc hiểu và viết đoạn văn.
-      <strong>Bấm vào ô trống</strong> để xem đáp án, bấm lần nữa để ẩn. Bảng từ mới ở cuối trang.</p>
+      <strong>Bấm vào ô trống</strong> để xem đáp án, bấm lần nữa để ẩn. Cuối trang có bảng từ mới (cả 300 từ HSK 1) và mẹo nhớ từng chữ Hán.</p>
     <div class="facts">
       <span class="fact done"><b>Trạng thái</b> luyện tập</span>
       <span class="fact"><b>Bài</b> 9</span>
       <span class="fact"><b>Câu</b> <span id="f-count">–</span></span>
       <span class="fact"><b>Từ mới</b> <span id="f-vocab">–</span></span>
+      <span class="fact"><b>HSK 1</b> <span id="f-hsk1">–</span></span>
       <span class="fact"><b>Cập nhật</b> 2026-12-19</span>
     </div>
   </div>
@@ -324,6 +342,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
 </aside>
 </div>
 
+<script src="data/hsk1-300.js"></script>
+<script src="data/meo-chu-han.js"></script>
 <script>
 /* =========================================================================
    DỮ LIỆU BÀI TẬP (nội dung gốc từ "Luyện tập hsk1, 3.0.docx")
@@ -571,13 +591,23 @@ parts.push(sec('b9', 9, 'Vận dụng: viết đoạn văn', 'Viết đoạn vă
      ${blank(`<p>${zh(t.mau)} ${say(t.mau)}</p><p class="vi">${esc(t.dich)}</p>`, 'line block')}
    </div>`).join('')));
 
-// Từ mới
+// Từ mới: hai bộ từ. "phieu" là từ trong phiếu; "hsk1" là đủ 300 từ HSK 1 theo HSK Sheet (data/hsk1-300.js).
+// Hàng của cả hai bộ: [chữ Hán, pinyin, dòng chữ nhỏ dưới nghĩa, nghĩa, câu ví dụ?, dịch?]
 const soTu = VOCAB.reduce((s, g) => s + g[1].length, 0);
+const SHEET = HSK1_SHEET.map(([g, rows]) => [g, rows.map(([h, p, vi, en, ex, exVi]) => [h, p, en, vi, ex, exVi])]);
+const soTuSheet = SHEET.reduce((s, g) => s + g[1].length, 0);
+const BO_TU = {
+  phieu: { ten: `Từ trong phiếu (${soTu})`, g: VOCAB,
+    lede: `${soTu} từ trong phiếu, chia ${VOCAB.length} chủ đề. Mỗi từ có câu ví dụ lấy từ chính các bài tập.` },
+  hsk1: { ten: `HSK 1 đầy đủ · HSK Sheet (${soTuSheet})`, g: SHEET,
+    lede: `Đủ ${soTuSheet} từ HSK 1 (bản 3.0), chia ${SHEET.length} nhóm, lấy từ <a href="https://hsk.zira.vn/" target="_blank" rel="noopener">HSK Sheet</a>. Dòng chữ nhỏ dưới nghĩa là nghĩa tiếng Anh. Câu ví dụ lấy từ HSK Sheet, không có thì lấy từ các bài trong phiếu.` }
+};
 parts.push(`<section id="tu-moi" data-title="Từ mới" data-mode="xem"><h2><span class="no">词</span>Từ mới</h2>
-  <p class="lede">${soTu} từ trong phiếu, chia ${VOCAB.length} chủ đề. <b>Xem từ vựng</b> để học, mỗi từ có câu ví dụ lấy từ chính các bài tập. <b>Luyện gõ</b> để tự kiểm tra: đọc nghĩa rồi gõ chữ Hán, hoặc gõ pinyin nếu máy chưa có bộ gõ tiếng Trung. Kết quả được lưu trên máy này.</p>
+  <p class="lede"><span id="v-lede"></span> <b>Xem từ vựng</b> để học. <b>Luyện gõ</b> để tự kiểm tra: đọc nghĩa rồi gõ chữ Hán, hoặc gõ pinyin nếu máy chưa có bộ gõ tiếng Trung. Kết quả được lưu trên máy này, dùng chung cho cả hai bộ từ.</p>
   <div class="vbar no-print">
     <div class="seg"><button class="btn active" type="button" data-mode="xem">Xem từ vựng</button><button class="btn" type="button" data-mode="go">Luyện gõ</button></div>
-    <select id="v-group" aria-label="Chủ đề"><option value="">Tất cả chủ đề</option>${VOCAB.map((g, i) => `<option value="${i}">${esc(g[0])} (${g[1].length})</option>`).join('')}</select>
+    <select id="v-set" aria-label="Bộ từ">${Object.entries(BO_TU).map(([k, b]) => `<option value="${k}">${esc(b.ten)}</option>`).join('')}</select>
+    <select id="v-group" aria-label="Chủ đề"></select>
     <input id="v-search" type="search" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa (gõ không dấu cũng được)…">
   </div>
   <div class="vbar no-print">
@@ -592,6 +622,18 @@ parts.push(`<section id="tu-moi" data-title="Từ mới" data-mode="xem"><h2><sp
   <div class="vstat" id="v-stat"></div>
   <div id="vocab"></div></section>`);
 
+// Mẹo nhớ chữ Hán (data/meo-chu-han.js)
+parts.push(`<section id="meo" data-title="Mẹo nhớ chữ Hán"><h2><span class="no">字</span>Mẹo nhớ chữ Hán</h2>
+  <p class="lede">${Object.keys(MEO).length} chữ Hán có trong 300 từ HSK 1, xếp theo nhóm từ, chữ nào gặp trước đứng trước. Mỗi chữ có âm Hán Việt, các phần ghép thành chữ và một câu chuyện ngắn để nhớ. Câu chuyện là mẹo để nhớ, không phải lúc nào cũng là nguồn gốc thật của chữ. Bấm <b>Nhớ rồi</b> để đánh dấu, kết quả được lưu trên máy này.</p>
+  <div class="vbar no-print">
+    <input id="m-search" type="search" placeholder="Tìm chữ Hán, pinyin, âm Hán Việt hoặc nghĩa (gõ không dấu cũng được)…">
+    <button class="btn" id="m-hide" type="button">Che mẹo</button>
+    <button class="btn" id="m-weak" type="button">Chỉ chữ chưa nhớ</button>
+    <button class="btn" id="m-reset" type="button">Đặt lại đã nhớ</button>
+  </div>
+  <div class="vstat" id="m-stat"></div>
+  <div id="meo-list"></div></section>`);
+
 $('#content').innerHTML = parts.join('');
 
 /* =========================================================================
@@ -601,7 +643,7 @@ const boDau = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/�
 const normPy = s => boDau(s).replace(/v/g, 'u').replace(/[\s'’·\-0-9]/g, '');
 const secText = {};
 ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'].forEach(id => { secText[id] = $('#' + id).textContent; });
-const TAT_CA_TU = VOCAB.flatMap(g => g[1].map(w => w[0]));
+const TAT_CA_TU = [...new Set(Object.values(BO_TU).flatMap(b => b.g.flatMap(g => g[1].map(w => w[0]))))];
 
 // Câu ví dụ: lấy từ chính các bài trong phiếu (ưu tiên câu có bản dịch ở bài 7)
 const VIDU = [
@@ -617,32 +659,36 @@ const VIDU = [
 // Cụm ghép từ hai từ có sẵn (vd. 看+电影, 去+超市) thì vẫn tính cho cả hai.
 const laCumGhep = (w, h) => (w.startsWith(h) && TAT_CA_TU.includes(w.slice(h.length))) ||
                             (w.endsWith(h) && TAT_CA_TU.includes(w.slice(0, -h.length)));
-function coTu(cau, h) {
+function coTu(cau, h, ngoai) {
   let c = cau;
-  if (h.length === 1) {
-    TAT_CA_TU.filter(w => w.length > 1 && w.includes(h) && !laCumGhep(w, h)).forEach(w => { c = c.split(w).join('□'); });
-  }
+  ngoai.forEach(w => { c = c.split(w).join('□'); });
   return c.includes(h);
 }
 const VIDU_CUA = {};
 TAT_CA_TU.forEach(h => {
-  const c = VIDU.filter(v => coTu(v.zh, h));
+  const ngoai = h.length === 1 ? TAT_CA_TU.filter(w => w.length > 1 && w.includes(h) && !laCumGhep(w, h)) : [];
+  const c = VIDU.filter(v => coTu(v.zh, h, ngoai));
   c.sort((a, b) => (!!b.vi - !!a.vi) || a.zh.length - b.zh.length);
   VIDU_CUA[h] = c[0] || null;
 });
 
 // Trạng thái, lưu trong trình duyệt
 const LS_KEY = 'hsk1-3.0-tu-moi';
-const st = { mode: 'xem', kq: {}, fs: 22, autosay: true };
+const st = { mode: 'xem', kq: {}, fs: 22, autosay: true, set: 'phieu', nho: {} };
 try { Object.assign(st, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch (e) { /* bỏ qua */ }
+if (!BO_TU[st.set]) st.set = 'phieu';
+const boTu = () => BO_TU[st.set].g;
 const luu = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(st)); } catch (e) { /* trình duyệt chặn lưu */ } };
 let xaoTron = null;   // null = thứ tự gốc; ngược lại: { nhóm: [chỉ số đã xáo] }
 
-function viDuHtml(h, che) {
-  const v = VIDU_CUA[h];
+// Mẹo của từng chữ trong một từ, để làm tooltip
+const meoTip = h => [...h].filter(c => MEO[c]).map(c => `${c} (${MEO[c][1]}): ${MEO[c][2]}. ${MEO[c][3]}`).join('\n');
+
+function viDuHtml(h, che, rieng) {
+  const v = rieng || VIDU_CUA[h];
   const inb = Object.keys(secText).filter(id => secText[id].includes(h)).map(id => `<span class="tag">B${id.slice(1)}</span>`).join('');
   if (!v) return `<span class="tags">${inb}</span>`;
-  const cau = esc(v.zh).split(h).join(che ? '＿'.repeat(h.length) : `<u>${h}</u>`);
+  const cau = esc(v.zh).split(h).join(che ? '＿'.repeat([...h].length) : `<u>${h}</u>`);
   return `<span class="zh" lang="zh-CN">${cau}</span>${v.vi ? `<span class="vi">${esc(v.vi)}</span>` : ''}<span class="tags">${inb}</span>`;
 }
 
@@ -655,14 +701,17 @@ function renderVocab() {
   $('#vocab').style.setProperty('--vz', st.fs + 'px');
   $('#v-fs').textContent = st.fs + ' px';
   $('#v-autosay').textContent = 'Tự đọc khi đúng: ' + (st.autosay ? 'Bật' : 'Tắt');
+  $('#v-set').value = st.set;
+  $('#v-lede').innerHTML = BO_TU[st.set].lede;
   let stt = 0;
-  $('#vocab').innerHTML = VOCAB.map(([nhom, list], gi) => {
+  $('#vocab').innerHTML = boTu().map(([nhom, list], gi) => {
     const thuTu = xaoTron ? xaoTron[gi] : list.map((_, i) => i);
     const head = go
       ? '<th class="num">#</th><th>Nghĩa</th><th>Gõ chữ Hán / pinyin</th><th class="ex">Ví dụ trong phiếu</th><th class="sp"></th>'
       : '<th class="num">#</th><th>Chữ Hán</th><th>Pinyin</th><th>Nghĩa</th><th class="ex">Ví dụ trong phiếu</th><th class="sp"></th>';
     const rows = thuTu.map(i => {
-      const [h, p, t, m] = list[i];
+      const [h, p, t, m, ex, exVi] = list[i];
+      const rieng = ex ? { zh: ex, vi: exVi } : null;
       stt++;
       const kq = st.kq[h];
       const cls = kq ? (kq.ok ? 'ok' : 'bad') : '';
@@ -674,9 +723,9 @@ function renderVocab() {
                  value="${kq ? esc(kq.v) : ''}" placeholder="chữ Hán / pinyin" aria-label="Gõ chữ Hán cho: ${esc(m)}">
                <span class="mark ${cls}">${kq ? (kq.ok ? (kq.py ? '✓ PINYIN' : '✓') : '✗') : ''}</span>
                ${blank(`${zh(h)} ${py(p)}`)}</div></td>
-           <td class="ex">${viDuHtml(h, true)}</td>`
-        : `<td class="hz">${zh(h)}</td><td class="pyc">${hidePy ? blank(py(p)) : py(p)}</td>
-           <td class="mean">${nghia}</td><td class="ex">${viDuHtml(h, false)}</td>`;
+           <td class="ex">${viDuHtml(h, true, rieng)}</td>`
+        : `<td class="hz" title="${esc(meoTip(h))}">${zh(h)}</td><td class="pyc">${hidePy ? blank(py(p)) : py(p)}</td>
+           <td class="mean">${nghia}</td><td class="ex">${viDuHtml(h, false, rieng)}</td>`;
       return `<tr class="${cls}" data-h="${esc(h)}" data-k="${esc(key)}"><td class="num">${stt}</td>${cells}<td class="sp">${say(h)}</td></tr>`;
     }).join('');
     return `<h3 data-g="${gi}">${esc(nhom)} <span class="py">(${list.length})</span></h3>
@@ -706,11 +755,16 @@ function filterVocab() {
 }
 
 function thongKe() {
-  const vals = TAT_CA_TU.map(h => st.kq[h]).filter(Boolean);
+  const ds = boTu().flatMap(g => g[1].map(w => w[0])), n = ds.length;
+  const vals = ds.map(h => st.kq[h]).filter(Boolean);
   const dung = vals.filter(k => k.ok).length, sai = vals.length - dung;
-  $('#v-stat').innerHTML = `<span><b>${soTu}</b> từ</span><span>Đã gõ <b>${vals.length}</b></span>
+  $('#v-stat').innerHTML = `<span><b>${n}</b> từ</span><span>Đã gõ <b>${vals.length}</b></span>
     <span>Đúng <b>${dung}</b></span><span class="bad">Sai <b class="bad">${sai}</b></span>
-    <span>Đã thuộc <b>${Math.round(100 * dung / soTu)}%</b></span><span class="bar"><i style="width:${100 * dung / soTu}%"></i></span>`;
+    <span>Đã thuộc <b>${Math.round(100 * dung / n)}%</b></span><span class="bar"><i style="width:${100 * dung / n}%"></i></span>`;
+}
+function napNhom() {
+  $('#v-group').innerHTML = `<option value="">Tất cả chủ đề</option>` +
+    boTu().map((g, i) => `<option value="${i}">${esc(g[0])} (${g[1].length})</option>`).join('');
 }
 
 // Chấm một ô gõ. cuoi = true khi bấm Enter hoặc rời ô (lúc đó chấm cả pinyin).
@@ -741,6 +795,11 @@ $('#vocab').addEventListener('keydown', e => {
   if (next) next.focus();
 });
 
+$('#v-set').addEventListener('change', e => {
+  st.set = e.target.value; luu();
+  xaoTron = null; $('#v-shuffle').classList.remove('active');
+  napNhom(); renderVocab();
+});
 $('#v-search').addEventListener('input', filterVocab);
 $('#v-group').addEventListener('change', filterVocab);
 ['#v-hide-mean', '#v-hide-py'].forEach(s => $(s).addEventListener('click', e => { e.currentTarget.classList.toggle('active'); renderVocab(); }));
@@ -748,7 +807,7 @@ $('#v-weak').addEventListener('click', e => { e.currentTarget.classList.toggle('
 document.querySelectorAll('#tu-moi .seg .btn').forEach(b => b.addEventListener('click', () => { st.mode = b.dataset.mode; luu(); renderVocab(); }));
 $('#v-shuffle').addEventListener('click', e => {
   const on = e.currentTarget.classList.toggle('active');
-  xaoTron = on ? VOCAB.map(g => g[1].map((_, i) => i).sort(() => Math.random() - .5)) : null;
+  xaoTron = on ? boTu().map(g => g[1].map((_, i) => i).sort(() => Math.random() - .5)) : null;
   renderVocab();
 });
 $('#v-autosay').addEventListener('click', () => { st.autosay = !st.autosay; luu(); renderVocab(); });
@@ -757,6 +816,79 @@ $('#v-fs-up').addEventListener('click', () => { st.fs = Math.min(40, st.fs + 2);
 $('#v-reset').addEventListener('click', () => {
   if (!confirm('Xoá toàn bộ kết quả luyện gõ đã lưu trên máy này?')) return;
   st.kq = {}; luu(); renderVocab();
+});
+
+/* =========================================================================
+   MẸO NHỚ CHỮ HÁN: thẻ theo nhóm của HSK Sheet, chữ nào gặp trước đứng trước
+   ========================================================================= */
+const TU_CO_CHU = {};   // chữ → các từ (của cả hai bộ) có chứa chữ đó
+Object.values(BO_TU).forEach(b => b.g.forEach(([, list]) => list.forEach(([h, , , m]) => [...h].forEach(c => {
+  const ds = TU_CO_CHU[c] || (TU_CO_CHU[c] = []);
+  if (!ds.some(x => x[0] === h)) ds.push([h, m]);
+}))));
+const NHOM_CHU = [];
+const daXep = new Set();
+HSK1_SHEET.forEach(([nhom, rows]) => {
+  const chu = [];
+  rows.forEach(r => [...r[0]].forEach(c => { if (MEO[c] && !daXep.has(c)) { daXep.add(c); chu.push(c); } }));
+  if (chu.length) NHOM_CHU.push([nhom, chu]);
+});
+
+function renderMeo() {
+  const che = $('#m-hide').classList.contains('active');
+  $('#meo-list').innerHTML = NHOM_CHU.map(([nhom, chu], gi) => `<h3 class="meo-grp" data-g="${gi}">${esc(nhom)} <span class="py">(${chu.length})</span></h3>
+    <div class="meo-grid" data-g="${gi}">${chu.map(c => {
+      const [p, hv, phan, chuyen] = MEO[c];
+      const tu = TU_CO_CHU[c] || [];
+      const nho = !!st.nho[c];
+      const key = boDau(`${c} ${p} ${hv} ${tu.map(t => t[0] + ' ' + t[1]).join(' ')}`) + ' ' + normPy(p);
+      const noiDung = `<div class="parts">${esc(phan)}</div><p class="story">${esc(chuyen)}</p>`;
+      return `<div class="meo${nho ? ' nho' : ''}" data-c="${c}" data-k="${esc(key)}">
+        <div class="mhead"><span class="big" lang="zh-CN">${c}</span>
+          <div><div class="py">${esc(p)}</div><div class="hv">${esc(hv)}</div></div>
+          ${say(c)}<button class="btn mk${nho ? ' active' : ''}" type="button">${nho ? '✓ Đã nhớ' : 'Nhớ rồi'}</button></div>
+        ${che ? blank(noiDung, 'line block') : noiDung}
+        <div class="words">${tu.slice(0, 5).map(([h, m]) => `${zh(h)} ${esc(m.split(/[;,(]/)[0].trim())}`).join(' · ')}</div>
+      </div>`;
+    }).join('')}</div>`).join('');
+  filterMeo();
+  wireSay();
+}
+function filterMeo() {
+  const raw = $('#m-search').value.trim(), q = boDau(raw), qp = normPy(raw);
+  const weak = $('#m-weak').classList.contains('active');
+  document.querySelectorAll('#meo-list .meo-grid').forEach(grid => {
+    let shown = 0;
+    grid.querySelectorAll('.meo').forEach(card => {
+      const c = card.dataset.c;
+      const ok = (!raw || card.dataset.k.includes(q) || (qp && card.dataset.k.includes(qp)) || raw.includes(c)) && !(weak && st.nho[c]);
+      card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    grid.style.display = shown ? '' : 'none';
+    grid.previousElementSibling.style.display = shown ? '' : 'none';
+  });
+  const tong = Object.keys(MEO).length, nho = Object.keys(MEO).filter(c => st.nho[c]).length;
+  $('#m-stat').innerHTML = `<span><b>${tong}</b> chữ</span><span>Đã nhớ <b>${nho}</b></span>
+    <span>Còn <b>${tong - nho}</b></span><span class="bar"><i style="width:${100 * nho / tong}%"></i></span>`;
+}
+$('#meo-list').addEventListener('click', e => {
+  const b = e.target.closest('.mk');
+  if (!b) return;
+  const card = b.closest('.meo'), c = card.dataset.c;
+  if (st.nho[c]) delete st.nho[c]; else st.nho[c] = 1;
+  luu();
+  card.classList.toggle('nho', !!st.nho[c]);
+  b.classList.toggle('active', !!st.nho[c]);
+  b.textContent = st.nho[c] ? '✓ Đã nhớ' : 'Nhớ rồi';
+  filterMeo();
+});
+$('#m-search').addEventListener('input', filterMeo);
+$('#m-hide').addEventListener('click', e => { e.currentTarget.classList.toggle('active'); renderMeo(); });
+$('#m-weak').addEventListener('click', e => { e.currentTarget.classList.toggle('active'); filterMeo(); });
+$('#m-reset').addEventListener('click', () => {
+  if (!confirm('Bỏ đánh dấu "đã nhớ" của tất cả chữ Hán trên máy này?')) return;
+  st.nho = {}; luu(); renderMeo();
 });
 
 /* ---- ô trống ---- */
@@ -864,7 +996,10 @@ secs.forEach(s => io.observe(s));
 
 $('#f-count').textContent = B3.length + B2.length + B1.a.length + B4.length + B5.length + B6.length + B7.length + B8.length + B9.length;
 $('#f-vocab').textContent = soTu;
+$('#f-hsk1').textContent = `${soTuSheet} từ · ${Object.keys(MEO).length} chữ`;
+napNhom();
 renderVocab();
+renderMeo();
 wireSay();
 updateMeter();
 </script>
