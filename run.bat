@@ -1,5 +1,5 @@
 @echo off
-rem Double-click: chay server chung khong cache cho moi site (<repo>\src) va mo trang muc luc.
+rem Double-click: chay server khong cache cho trang Hoc tieng Anh (src) va mo trang muc luc.
 rem Dong cua so nay de dung. Chi dung ASCII trong file nay: chu co dau lam cmd doc lech dong.
 cd /d "%~dp0"
 

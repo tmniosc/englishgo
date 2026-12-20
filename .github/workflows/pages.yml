@@ -1,7 +1,6 @@
-# Đăng cả repo lên GitHub Pages mỗi lần đẩy lên main. Site là file tĩnh, không có
+# Đăng trang lên GitHub Pages mỗi lần đẩy lên main. Site là file tĩnh, không có
 # bước dựng: chỉ gom file về đúng chỗ, giống hệt đường dẫn serve.py dùng trên máy.
-#   index.html          -> /            (mục lục)
-#   <site>/src/...      -> /<site>/...  (mọi thư mục con có src/: english_study, xuexi_hanyu…)
+#   src/...  ->  /...   (giống hệt đường dẫn serve.py dùng trên máy)
 name: Pages
 
 on:
@@ -28,11 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Gom file vào _site
         run: |
-          mkdir _site
-          cp index.html _site/
-          for src in */src; do
-            cp -r "$src" "_site/${src%/src}"
-          done
+          cp -r src _site
           touch _site/.nojekyll
           ls -la _site
       # Pages cho trình duyệt giữ file 10 phút. Gắn mã commit vào mọi link .js/.css nội bộ

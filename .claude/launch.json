@@ -2,10 +2,16 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "all-sites",
+      "name": "english",
       "runtimeExecutable": "python",
       "runtimeArgs": ["serve.py", "8000"],
       "port": 8000
+    },
+    {
+      "name": "hskgo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["../hskgo/serve.py", "8100"],
+      "port": 8100
     }
   ]
 }
